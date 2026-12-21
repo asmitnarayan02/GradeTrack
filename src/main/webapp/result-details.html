@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradeTrack | Result Details</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/print.css" media="print"><link rel="stylesheet" href="css/responsive.css"></head>
+<body>
+<aside class="sidebar no-print"><a class="brand" href="index.html"><span class="brand-mark">GT</span><span><strong>GradeTrack</strong><small>Student Management</small></span></a>
+<nav><a class="nav-link" href="index.html"><span>▦</span> Dashboard</a><a class="nav-link" href="add-student.html"><span>＋</span> Add Student</a><a class="nav-link active" href="results.html"><span>▤</span> Student Results</a></nav></aside>
+<main class="main-content">
+  <header class="topbar no-print"><div><p class="eyebrow">Academic Report</p><h1>Result Details</h1></div><div><a class="btn btn-outline" href="results.html">← Back</a> <button class="btn btn-primary" id="printButton" onclick="window.print()">Print Result</button></div></header>
+  <section id="detailsLoading" class="panel loading">Loading result details...</section>
+  <section id="detailsContent" class="result-sheet" hidden></section>
+</main><div id="toast" class="toast no-print" role="alert"></div>
+<script src="js/api.js"></script><script src="js/result-details.js"></script>
+</body></html>

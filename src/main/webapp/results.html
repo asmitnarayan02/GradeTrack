@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradeTrack | Student Results</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">GT</span><span><strong>GradeTrack</strong><small>Student Management</small></span></a>
+<nav><a class="nav-link" href="index.html"><span>▦</span> Dashboard</a><a class="nav-link" href="add-student.html"><span>＋</span> Add Student</a><a class="nav-link active" href="results.html"><span>▤</span> Student Results</a></nav></aside>
+<main class="main-content">
+  <header class="topbar"><div><p class="eyebrow">Academic Records</p><h1>Student Results</h1></div><a class="btn btn-primary" href="add-student.html">＋ Add Student</a></header>
+  <section class="panel">
+    <div class="toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name or roll number"></div>
+      <select id="statusFilter" class="filter-select"><option value="all">All statuses</option><option value="PASS">Passed</option><option value="FAIL">Failed</option></select>
+      <select id="sortSelect" class="filter-select"><option value="roll">Sort: Roll Number</option><option value="percentage-desc">Percentage: High to Low</option><option value="percentage-asc">Percentage: Low to High</option></select>
+    </div>
+    <div id="resultsLoading" class="loading">Loading student records...</div><div id="resultsTable" class="table-wrap" hidden></div>
+    <div id="resultsEmpty" class="empty-state" hidden><div>⌕</div><h3>No results found</h3><p>Try changing your search or filters.</p></div>
+  </section>
+</main><div id="toast" class="toast" role="alert"></div>
+<script src="js/api.js"></script><script src="js/results.js"></script>
+</body></html>

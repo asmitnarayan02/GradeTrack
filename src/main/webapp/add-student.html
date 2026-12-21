@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradeTrack | Add Student</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/forms.css"><link rel="stylesheet" href="css/responsive.css"></head>
+<body>
+<aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">GT</span><span><strong>GradeTrack</strong><small>Student Management</small></span></a>
+<nav><a class="nav-link" href="index.html"><span>▦</span> Dashboard</a><a class="nav-link active" href="add-student.html"><span>＋</span> Add Student</a><a class="nav-link" href="results.html"><span>▤</span> Student Results</a></nav></aside>
+<main class="main-content">
+  <header class="topbar"><div><p class="eyebrow">Student Registration</p><h1>Add New Student</h1></div><a class="btn btn-outline" href="results.html">View Results</a></header>
+  <form id="studentForm" class="form-panel" novalidate>
+    <section><div class="section-heading"><span>1</span><div><h3>Student Information</h3><p>Enter the student's basic details</p></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="name">Full Name</label><input id="name" name="name" placeholder="e.g. Aisha Sharma"><small class="field-error"></small></div>
+        <div class="field"><label for="rollNumber">Roll Number</label><input id="rollNumber" name="rollNumber" placeholder="e.g. CS2024001"><small class="field-error"></small></div>
+        <div class="field"><label for="department">Department</label><select id="department" name="department"><option value="">Select department</option><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option></select><small class="field-error"></small></div>
+      </div>
+    </section>
+    <section><div class="section-heading"><span>2</span><div><h3>Subject Marks</h3><p>Enter marks out of 100 for each subject</p></div></div>
+      <div class="form-grid four">
+        <div class="field"><label for="mathematics">Mathematics</label><input id="mathematics" name="mathematics" type="number" min="0" max="100" placeholder="0"><small class="field-error"></small></div>
+        <div class="field"><label for="javaProgramming">Java Programming</label><input id="javaProgramming" name="javaProgramming" type="number" min="0" max="100" placeholder="0"><small class="field-error"></small></div>
+        <div class="field"><label for="databaseManagementSystems">Database Management Systems</label><input id="databaseManagementSystems" name="databaseManagementSystems" type="number" min="0" max="100" placeholder="0"><small class="field-error"></small></div>
+        <div class="field"><label for="computerNetworks">Computer Networks</label><input id="computerNetworks" name="computerNetworks" type="number" min="0" max="100" placeholder="0"><small class="field-error"></small></div>
+        <div class="field"><label for="operatingSystems">Operating Systems</label><input id="operatingSystems" name="operatingSystems" type="number" min="0" max="100" placeholder="0"><small class="field-error"></small></div>
+      </div>
+    </section>
+    <div class="form-actions"><button type="reset" class="btn btn-outline" id="resetButton">Reset Form</button><button type="submit" class="btn btn-primary" id="saveButton">Save Student</button></div>
+  </form>
+</main><div id="toast" class="toast" role="alert"></div>
+<script src="js/api.js"></script><script src="js/add-student.js"></script>
+</body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeTrack | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="index.html"><span class="brand-mark">GT</span><span><strong>GradeTrack</strong><small>Student Management</small></span></a>
+  <nav>
+    <a class="nav-link active" href="index.html"><span>▦</span> Dashboard</a>
+    <a class="nav-link" href="add-student.html"><span>＋</span> Add Student</a>
+    <a class="nav-link" href="results.html"><span>▤</span> Student Results</a>
+  </nav>
+</aside>
+<main class="main-content">
+  <header class="topbar"><div><p class="eyebrow">Overview</p><h1>Dashboard</h1></div><span id="today" class="date-pill"></span></header>
+  <section class="welcome-card">
+    <div><p class="eyebrow">Welcome to GradeTrack</p><h2>Student Performance Overview</h2><p>Monitor grades and academic progress in one place.</p></div>
+    <div class="welcome-actions"><a class="btn btn-primary" href="add-student.html">＋ Add Student</a><a class="btn btn-outline" href="results.html">View Results</a></div>
+  </section>
+  <section class="stat-grid">
+    <article class="stat-card"><div class="stat-icon indigo">♟</div><div><p>Total Students</p><strong id="totalStudents">—</strong></div></article>
+    <article class="stat-card"><div class="stat-icon green">↗</div><div><p>Average Percentage</p><strong id="averagePercentage">—</strong></div></article>
+    <article class="stat-card"><div class="stat-icon amber">★</div><div><p>Highest Percentage</p><strong id="highestPercentage">—</strong></div></article>
+    <article class="stat-card"><div class="stat-icon cyan">✓</div><div><p>Passed Students</p><strong id="passedStudents">—</strong></div></article>
+    <article class="stat-card"><div class="stat-icon red">×</div><div><p>Failed Students</p><strong id="failedStudents">—</strong></div></article>
+  </section>
+  <section class="panel"><div class="panel-header"><div><p class="eyebrow">Latest entries</p><h3>Recent Students</h3></div><a class="text-link" href="results.html">View all →</a></div>
+    <div id="dashboardLoading" class="loading">Loading student records...</div>
+    <div id="recentTable" class="table-wrap" hidden></div>
+    <div id="recentEmpty" class="empty-state" hidden><div>▤</div><h3>No student records yet</h3><p>Add your first student to see results here.</p><a class="btn btn-primary" href="add-student.html">Add Student</a></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="alert"></div>
+<script src="js/api.js"></script><script src="js/dashboard.js"></script>
+</body></html>
