@@ -6,7 +6,8 @@ import com.gradetrack.model.Student;
 import com.gradetrack.repository.StudentRepository;
 import com.gradetrack.util.ValidationUtil;
 
-import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,9 +59,9 @@ public class StudentService {
         stats.put("highestPercentage", round(highest));
         stats.put("passedStudents", passed);
         stats.put("failedStudents", students.size() - passed);
-        stats.put("recentStudents", students.stream()
-                .sorted(Comparator.comparing(Student::getRollNumber).reversed())
-                .limit(5).toList());
+        List<Student> recentStudents = new ArrayList<>(students);
+        Collections.reverse(recentStudents);
+        stats.put("recentStudents", recentStudents.stream().limit(5).toList());
         return stats;
     }
 

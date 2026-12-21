@@ -41,4 +41,25 @@ class StudentServiceTest {
         assertEquals(416, student.getTotal());
         assertEquals("B", student.getGrade());
     }
+
+    @Test void persistsCsvFieldsContainingQuotesCommasAndNewlines() throws Exception {
+        String name = "Aisha, \"Ace\"\nKhan";
+        String department = "Computer Science, Engineering";
+        service().addStudent(name, "CS102", department, List.of(80,80,80,80,80));
+
+        Student reloaded = service().getStudent("CS102");
+
+        assertEquals(name, reloaded.getName());
+        assertEquals(department, reloaded.getDepartment());
+    }
+
+    @Test void recentStudentsFollowInsertionOrderNotRollNumberOrder() throws Exception {
+        StudentService service = service();
+        service.addStudent("First", "ZZ-OLD", "CSE", List.of(80,80,80,80,80));
+        service.addStudent("Second", "AA-NEW", "CSE", List.of(80,80,80,80,80));
+
+        List<?> recent = (List<?>) service.getStatistics().get("recentStudents");
+
+        assertEquals("AA-NEW", ((Student) recent.get(0)).getRollNumber());
+    }
 }

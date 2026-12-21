@@ -2,9 +2,10 @@ package com.gradetrack.repository;
 
 import com.gradetrack.model.Student;
 
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.PushbackReader;
+import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
@@ -15,7 +16,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 public class CsvStudentRepository implements StudentRepository {
     private final Path file;
@@ -41,13 +41,13 @@ public class CsvStudentRepository implements StudentRepository {
         Map<String, Student> students = new LinkedHashMap<>();
         try {
             initialize();
-            try (BufferedReader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
-                 Stream<String> lines = reader.lines()) {
-                lines.skip(1).forEach(line -> {
-                    if (line.trim().isEmpty()) return;
+            try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+                List<List<String>> records = parseCsvRecords(reader);
+                for (int row = 1; row < records.size(); row++) {
+                    List<String> fields = records.get(row);
+                    if (fields.size() == 1 && fields.get(0).trim().isEmpty()) continue;
                     try {
-                        List<String> fields = parseCsvLine(line);
-                        if (fields.size() < 12) throw new IllegalArgumentException("Incomplete CSV record");
+                        if (fields.size() != 12) throw new IllegalArgumentException("Incomplete CSV record");
                         List<Integer> marks = new ArrayList<>();
                         for (int i = 3; i <= 7; i++) marks.add(Integer.parseInt(fields.get(i)));
                         Student student = new Student(fields.get(0), fields.get(1), fields.get(2), marks);
@@ -58,7 +58,7 @@ public class CsvStudentRepository implements StudentRepository {
                     } catch (Exception e) {
                         throw new CorruptCsvRecordException("A corrupted record was found in the student data file", e);
                     }
-                });
+                }
             }
         } catch (CorruptCsvRecordException e) {
             throw e;
@@ -133,26 +133,47 @@ public class CsvStudentRepository implements StudentRepository {
         return line.toString();
     }
 
-    private static List<String> parseCsvLine(String line) {
+    private static List<List<String>> parseCsvRecords(Reader source) throws IOException {
+        List<List<String>> records = new ArrayList<>();
         List<String> fields = new ArrayList<>();
         StringBuilder value = new StringBuilder();
         boolean quoted = false;
-        for (int i = 0; i < line.length(); i++) {
-            char ch = line.charAt(i);
-            if (ch == '"' && quoted && i + 1 < line.length() && line.charAt(i + 1) == '"') {
-                value.append('"');
-                i++;
-            } else if (ch == '"') {
-                quoted = !quoted;
-            } else if (ch == ',' && !quoted) {
-                fields.add(value.toString());
-                value.setLength(0);
-            } else {
-                value.append(ch);
+        try (PushbackReader reader = new PushbackReader(source, 1)) {
+            int current;
+            while ((current = reader.read()) != -1) {
+                char ch = (char) current;
+                if (quoted && ch == '"') {
+                    int next = reader.read();
+                    if (next == '"') value.append('"');
+                    else {
+                        quoted = false;
+                        if (next != -1) reader.unread(next);
+                    }
+                } else if (ch == '"') {
+                    quoted = !quoted;
+                } else if (ch == ',' && !quoted) {
+                    fields.add(value.toString());
+                    value.setLength(0);
+                } else if ((ch == '\n' || ch == '\r') && !quoted) {
+                    if (ch == '\r') {
+                        int next = reader.read();
+                        if (next != '\n' && next != -1) reader.unread(next);
+                    }
+                    fields.add(value.toString());
+                    records.add(fields);
+                    fields = new ArrayList<>();
+                    value.setLength(0);
+                } else {
+                    value.append(ch);
+                }
             }
         }
-        fields.add(value.toString());
-        return fields;
+        if (quoted) throw new IOException("Unclosed quoted field in student data file");
+        if (!fields.isEmpty() || value.length() > 0) {
+            fields.add(value.toString());
+            records.add(fields);
+        }
+        return records;
     }
 
     public static class CorruptCsvRecordException extends RuntimeException {

@@ -1,6 +1,7 @@
 package com.gradetrack.servlet;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.gradetrack.exception.DuplicateStudentException;
@@ -8,6 +9,7 @@ import com.gradetrack.exception.StudentNotFoundException;
 import com.gradetrack.model.Student;
 import com.gradetrack.repository.CsvStudentRepository;
 import com.gradetrack.service.StudentService;
+import com.gradetrack.util.ValidationUtil;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -57,7 +59,9 @@ public class StudentServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
         try {
-            JsonObject body = JsonParser.parseReader(readBody(request)).getAsJsonObject();
+            JsonElement parsedBody = JsonParser.parseReader(readBody(request));
+            if (!parsedBody.isJsonObject()) throw new IllegalArgumentException("Request body must be a JSON object");
+            JsonObject body = parsedBody.getAsJsonObject();
             String name = getRequiredString(body, "name");
             String rollNumber = getRequiredString(body, "rollNumber");
             String department = getRequiredString(body, "department");
@@ -65,18 +69,15 @@ public class StudentServlet extends HttpServlet {
             String[] fields = {"mathematics", "javaProgramming", "databaseManagementSystems",
                     "computerNetworks", "operatingSystems"};
             for (String field : fields) {
-                if (!body.has(field) || body.get(field).isJsonNull()) throw new IllegalArgumentException(field + " is required");
-                try {
-                    marks.add(body.get(field).getAsInt());
-                } catch (Exception e) {
-                    throw new IllegalArgumentException(field + " must be a whole number");
-                }
+                marks.add(ValidationUtil.requireWholeMark(body.get(field), field));
             }
             Student student = service.addStudent(name, rollNumber, department, marks);
             sendJson(response, 201, studentToJson(student).toString());
         } catch (DuplicateStudentException e) {
             sendError(response, 409, e.getMessage());
-        } catch (IllegalArgumentException | com.google.gson.JsonParseException e) {
+        } catch (com.google.gson.JsonParseException e) {
+            sendError(response, 400, "Request body must be valid JSON");
+        } catch (IllegalArgumentException e) {
             sendError(response, 400, e.getMessage());
         } catch (RuntimeException e) {
             sendError(response, 500, "Unable to save student data");
